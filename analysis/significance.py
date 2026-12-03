@@ -1,4 +1,4 @@
-"""Paired change of Ours over each baseline per setting, with t-tests per setting and Wilcoxon,
+"""Paired change of CCT over each baseline per setting, with t-tests per setting and Wilcoxon,
 sign and bootstrap tests over settings, overall and per group. Usage: python analysis/significance.py"""
 import json,numpy as np
 from scipy import stats

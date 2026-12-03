@@ -25,10 +25,10 @@ and 100% labels, and FixMatch, UniMatch and UniMatch V2 with and without our thr
 | Method folder | Paper row |
 |---|---|
 | `sup_r101` | Supervised (R101) |
-| `fixmatch`, `fixmatch_freematchc` | FixMatch, Ours (FixMatch) |
-| `unimatch`, `unimatch_freematchc` | UniMatch, Ours (UniMatch) |
+| `fixmatch`, `fixmatch_freematchc` | FixMatch, CCT (FixMatch) |
+| `unimatch`, `unimatch_freematchc` | UniMatch, CCT (UniMatch) |
 | `sup_dino` | Supervised (DINOv2) |
-| `unimatchv2`, `unimatchv2_freematchc` | UniMatch V2, Ours (UniMatch V2) |
+| `unimatchv2`, `unimatchv2_freematchc` | UniMatch V2, CCT (UniMatch V2) |
 
 ## Table III
 
@@ -40,9 +40,9 @@ Esri imagery, 10% labels, UniMatch V2. Each row is paired by seed with the UniMa
 | `freematch` | FreeMatch threshold (without its fairness loss) | `configs/dino/<city>_ft_freematch.yaml` |
 | `softmatch` | SoftMatch (class-wise, without uniform alignment) | `configs/dino/<city>_ft_softmatch.yaml` |
 | `cdmad` | CDMAD | `configs/dino/<city>_ft_cdmad.yaml` |
-| `unimatchv2_freematchc` | Ours (from Table II) | `configs/dino/<city>_ft_freematchc.yaml` |
-| `satglobal` | Ours, global threshold only | `configs/dino/<city>_ft_satglobal.yaml` |
-| `fixedcls` | Ours, fixed class thresholds | `configs/dino/<city>_ft_fixedcls.yaml` |
+| `unimatchv2_freematchc` | CCT (from Table II) | `configs/dino/<city>_ft_freematchc.yaml` |
+| `satglobal` | CCT, global threshold only | `configs/dino/<city>_ft_satglobal.yaml` |
+| `fixedcls` | CCT, fixed class thresholds | `configs/dino/<city>_ft_fixedcls.yaml` |
 
 The paper reports all five seeds (0, 42, 123, 999, 1337), the default. `--seeds` selects a subset.
 

@@ -1,4 +1,4 @@
-"""Hierarchical bootstrap of the paired change (Ours - baseline) over the 6 city-sensor datasets,
+"""Hierarchical bootstrap of the paired change (CCT - baseline) over the 6 city-sensor datasets,
 then the method x budget settings within each, then the 5 seeds within each setting.
 Numbers in the Results section and the abstract. Usage: python analysis/hboot.py (under a minute)."""
 import json, numpy as np

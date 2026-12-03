@@ -1,6 +1,6 @@
-"""Counts quoted in the Results section that the other scripts do not print: settings where Ours or
+"""Counts quoted in the Results section that the other scripts do not print: settings where CCT or
 the baseline beats the supervised model trained on all labels in both metrics, and every setting where
-Ours lowers the mean slum IoU or mIoU. Reads results/all.json. Usage: python analysis/results_counts.py"""
+CCT lowers the mean slum IoU or mIoU. Reads results/all.json. Usage: python analysis/results_counts.py"""
 import json
 from statistics import mean
 

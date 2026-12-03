@@ -6,9 +6,11 @@ Learning for Urban Mapping of Informal Settlements" ([arXiv:2602.04525](https://
 Semi-supervised segmentation methods such as FixMatch, UniMatch and UniMatch V2 keep a pseudo-labelled
 pixel only if its confidence exceeds a fixed threshold. Slums are the minority class and the model is
 less confident on them, so the fixed threshold discards slum pixels far more often than background
-pixels. We keep the self-adaptive threshold of FreeMatch but compute its class term from the mean
-confidence of the pixels predicted as each class. It adds no hyperparameter and plugs into all three
-methods. The paper evaluates it on Lahore, Karachi and Mumbai, with Esri World Imagery (0.5 m) and
+pixels. The class-confidence threshold (CCT) lowers the threshold of a class according to how well
+the class is learned, not how often it occurs. It scales a global threshold by a class term computed
+from the mean confidence of the pixels predicted as each class, adds no hyperparameter, and plugs into
+all three methods. In the code and run names CCT appears as `freematchc` (`pl_scheme: freematch`,
+`sat_local: conf`). The paper evaluates it on Lahore, Karachi and Mumbai, with Esri World Imagery (0.5 m) and
 Sentinel-2 (10 m), at 10, 20 and 30% labels.
 
 The code of earlier versions of the paper is under the tag
@@ -20,7 +22,7 @@ The code of earlier versions of the paper is under the tag
 supervised.py, supervised-dino.py   supervised baselines (DeepLabV3+ ResNet-101, DPT DINOv2-S)
 fixmatch_db.py, unimatch_db.py,     FixMatch, UniMatch and UniMatch V2, each with the pseudo-label
 unimatchv2_db.py                    schemes of the paper selected in the config
-util/debias.py                      the thresholds and the plug-in schemes (SelfAdaptiveThreshold is ours)
+util/debias.py                      the thresholds and the plug-in schemes (SelfAdaptiveThreshold implements CCT)
 model/, dataset/, util/             networks, data loading, helpers (from UniMatch and UniMatch V2)
 configs/deeplab/, configs/dino/     one config per city, sensor and method
 scripts/runs/table2.txt, table3.txt every run of Tables II and III, one per line
@@ -102,13 +104,13 @@ keys that select a pseudo-label scheme are:
 | Scheme | Config keys |
 |---|---|
 | fixed threshold (FixMatch, UniMatch, UniMatch V2) | `conf_thresh: 0.95` |
-| ours | `pl_scheme: freematch`, `sat_local: conf` |
+| CCT (ours) | `pl_scheme: freematch`, `sat_local: conf` |
 | FreeMatch (without its fairness loss) | `pl_scheme: freematch` |
 | SoftMatch (class-wise, without uniform alignment) | `pl_scheme: softmatch` |
 | CDMAD | `cdmad: True`, `conf_thresh: 0.0` |
 | DWL ranking | `rank_weight: True`, `rank_floor: 0.3` |
-| ours, global threshold only | `pl_scheme: freematch`, `sat_local: none` |
-| ours, fixed class thresholds | `pl_scheme: fixed_class`, `class_thresh: [0.87, 0.74]` |
+| CCT, global threshold only | `pl_scheme: freematch`, `sat_local: none` |
+| CCT, fixed class thresholds | `pl_scheme: fixed_class`, `class_thresh: [0.87, 0.74]` |
 
 ## Results
 

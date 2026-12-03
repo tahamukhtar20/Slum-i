@@ -1,11 +1,11 @@
 """Table II: test mIoU and slum IoU (mean and standard deviation over five seeds) of every method.
 Reads results/all.json and writes results/table2.tex (a standalone LaTeX page with the table);
-prints the paired change of Ours over each baseline per setting. Usage: python analysis/table2.py"""
+prints the paired change of CCT over each baseline per setting. Usage: python analysis/table2.py"""
 import json,statistics as st
 D=json.load(open('results/all.json'))
 seeds=[0,42,123,999,1337]; cities=['lahore','karachi','mumbai']; sats=['esri','s2']
-R101=[('Supervised (R101)','sup_r101'),('FixMatch','fixmatch'),('Ours (FixMatch)','fixmatch_freematchc'),('UniMatch','unimatch'),('Ours (UniMatch)','unimatch_freematchc')]
-DINO=[('Supervised (DINOv2)','sup_dino'),('UniMatch V2','unimatchv2'),('Ours (UniMatch V2)','unimatchv2_freematchc')]
+R101=[('Supervised (R101)','sup_r101'),('FixMatch','fixmatch'),('CCT (FixMatch)','fixmatch_freematchc'),('UniMatch','unimatch'),('CCT (UniMatch)','unimatch_freematchc')]
+DINO=[('Supervised (DINOv2)','sup_dino'),('UniMatch V2','unimatchv2'),('CCT (UniMatch V2)','unimatchv2_freematchc')]
 def vals(sat,c,m,b,i): return [D[f'{sat}|{c}|{m}|{b}|{s}'][i] for s in seeds]
 def ms(sat,c,m,b,i): v=vals(sat,c,m,b,i); return st.mean(v),st.stdev(v)
 B=['10','20','30','100']
@@ -58,7 +58,7 @@ Method & mIoU & Slum & mIoU & Slum & mIoU & Slum & mIoU & Slum & mIoU & Slum & m
 '''
 open('results/table2.tex','w').write(doc)
 # summary
-print('PAIRED change (Ours - base): sat city method budget dmIoU wins dslum wins')
+print('PAIRED change (CCT - base): sat city method budget dmIoU wins dslum wins')
 agg={}
 for sat in sats:
   for c in cities:

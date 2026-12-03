@@ -8,12 +8,12 @@ import argparse, csv, json
 from pathlib import Path
 
 LABELS = {  # run folder -> name in the paper
-    "sup_r101": "Supervised (R101)", "fixmatch": "FixMatch", "fixmatch_freematchc": "Ours (FixMatch)",
-    "unimatch": "UniMatch", "unimatch_freematchc": "Ours (UniMatch)", "sup_dino": "Supervised (DINOv2)",
-    "unimatchv2": "UniMatch V2", "unimatchv2_freematchc": "Ours (UniMatch V2)",
+    "sup_r101": "Supervised (R101)", "fixmatch": "FixMatch", "fixmatch_freematchc": "CCT (FixMatch)",
+    "unimatch": "UniMatch", "unimatch_freematchc": "CCT (UniMatch)", "sup_dino": "Supervised (DINOv2)",
+    "unimatchv2": "UniMatch V2", "unimatchv2_freematchc": "CCT (UniMatch V2)",
     "unimatchv2_rank": "UniMatch V2 + DWL ranking", "freematch": "UniMatch V2 + FreeMatch",
     "softmatch": "UniMatch V2 + SoftMatch", "cdmad": "UniMatch V2 + CDMAD",
-    "satglobal": "Ours, global term only", "fixedcls": "Ours, fixed class thresholds",
+    "satglobal": "CCT, global term only", "fixedcls": "CCT, fixed class thresholds",
 }
 FIELDS = ["table", "sensor", "city", "method", "paper_name", "budget", "seed", "miou", "slum_iou",
           "background_iou", "accuracy", "config", "run_dir"]

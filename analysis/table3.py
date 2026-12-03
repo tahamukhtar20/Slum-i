@@ -9,8 +9,8 @@ from collections import defaultdict
 from statistics import mean
 
 ROWS = [("DWL ranking", "unimatchv2_rank"), ("FreeMatch", "freematch"), ("SoftMatch", "softmatch"),
-        ("CDMAD", "cdmad"), ("Ours", "unimatchv2_freematchc"),
-        ("Ours, global threshold only", "satglobal"), ("Ours, fixed class thresholds", "fixedcls")]
+        ("CDMAD", "cdmad"), ("CCT", "unimatchv2_freematchc"),
+        ("CCT, global threshold only", "satglobal"), ("CCT, fixed class thresholds", "fixedcls")]
 CITIES = ["lahore", "karachi", "mumbai"]
 
 ap = argparse.ArgumentParser()
